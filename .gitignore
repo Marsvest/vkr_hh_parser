@@ -1,0 +1,16 @@
+# Trash
+__pycache__
+catboost_info
+
+# System
+.venv
+.vscode/launch.json
+
+# Extensions
+*.xlsx
+*.ipynb
+*.log
+
+# Personal
+.env
+*csv

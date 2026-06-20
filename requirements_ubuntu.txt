@@ -1,0 +1,4 @@
+wheel==0.45.1
+twine==6.2.0
+SecretStorage==3.2
+typing-extensions==4.15.0

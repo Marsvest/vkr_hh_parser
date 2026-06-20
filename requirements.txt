@@ -1,0 +1,8 @@
+--trusted-host Personal_info_deleted
+--index-url Personal_info_deleted
+# Team Packages
+api_hh==1.0.3
+email_send==0.1.3
+hltext_model==0.1.1
+
+# Other Packages

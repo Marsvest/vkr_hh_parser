@@ -1,0 +1,93 @@
+<style>
+    .stats-table {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+        width: 27%;
+    }
+
+    .stats-table th {
+        text-align: left;
+        padding: 16px 24px;
+        font-weight: 600;
+        font-size: 16px;
+        width: 3%;
+    }
+
+    .stats-table td {
+        text-align: left;
+        padding: 16px 24px;
+        font-size: 16px;
+        width: 3%
+    }
+
+    .processed-row {
+        background-color: #d4edda;
+    }
+
+    .unprocessed-row {
+        background-color: #f8f8f8;
+    }
+
+    .flyin-processed-row {
+        background-color: #d4edda;
+    }
+
+    .flyin-unprocessed-row {
+        background-color: #f8f8f8;
+    }
+
+    .total-row {
+        font-weight: bold;
+        background-color: #d4edda;
+    }
+</style>
+
+<table class="stats-table">
+    <tbody>
+        <tr class="processed-row">
+            <th scope="row">
+                <span class="status-indicator processed"></span>
+                Обработано
+            </th>
+            <td>{{ processed }}</td>
+        </tr>
+        <tr class="unprocessed-row">
+            <th scope="row">
+                <span class="status-indicator unprocessed"></span>
+                Необработано
+            </th>
+            <td>{{ unprocessed }}</td>
+        </tr>
+    </tbody>
+</table>
+</br>
+<table class="stats-table">
+    <tbody>
+        <tr class="flyin-processed-row">
+            <th scope="row">
+                <span class="status-indicator processed"></span>
+                Обработано Вахтовых
+            </th>
+            <td>{{ flyin_processed }}</td>
+        </tr>
+        <tr class="flyin-unprocessed-row">
+            <th scope="row">
+                <span class="status-indicator unprocessed"></span>
+                Необработано Вахтовых
+            </th>
+            <td>{{ flyin_unprocessed }}</td>
+        </tr>
+    </tbody>
+</table>
+</br>
+<table class="stats-table">
+    <tbody>
+        <tr class="total-row">
+            <th scope="row" style="width: 3%;">
+                <span class="status-indicator processed"></span>
+                Всего
+            </th>
+            <td>{{ total }}</td>
+        </tr>
+    </tbody>
+</table>

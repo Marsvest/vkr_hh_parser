@@ -1,0 +1,29 @@
+trigger:
+  - main
+  - dev
+
+pool:
+  name: "Personal_info_deleted"
+
+variables:
+  - group: LoginAndPass
+
+steps:
+  - script: |
+      python3 -m venv temp_env
+      source temp_env/bin/activate
+      python3 --version
+      pip --version
+      pip install -r requirements_ubuntu.txt --find-links ./packages_ubuntu --no-index
+    displayName: "Установка зависимостей"
+
+  - script: |
+      python3 setup.py sdist bdist_wheel
+    displayName: "Сборка пакета"
+
+  - script: |
+      source temp_env/bin/activate
+      export TWINE_PASSWORD=$(Personal_info_deleted)
+      echo "TWINE_PASSWORD: $TWINE_PASSWORD"
+      python3 -m twine upload --repository-url Personal_info_deleted  ./dist/*.whl --username Personal_info_deleted --password $TWINE_PASSWORD --verbose
+    displayName: "Загрузка пакета"
